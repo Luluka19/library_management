@@ -1,0 +1,8 @@
+wb = xlsx_package.workbook
+wb.add_worksheet(name: "Должники") do |sheet|
+  sheet.add_row ["Читатель", "Email", "Книга", "Срок возврата", "Просрочено дней"]
+  @report_borrowings.each do |borrowing|
+    sheet.add_row [borrowing.member.name, borrowing.member.email, borrowing.book.title,
+      borrowing.due_on, (Date.current - borrowing.due_on).to_i]
+  end
+end

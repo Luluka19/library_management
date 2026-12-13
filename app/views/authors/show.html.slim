@@ -1,0 +1,6 @@
+= render "author_bio", author: @author
+h3 Книги автора
+= render "books/catalog", books: @author.books.includes(:author)
+- if librarian?
+  = link_to "Редактировать", edit_author_path(@author), class: "btn btn-warning"
+  = button_to "Удалить", @author, method: :delete, class: "btn btn-danger", data: { turbo_confirm: "Удалить автора?" }

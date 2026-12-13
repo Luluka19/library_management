@@ -1,0 +1,7 @@
+wb = xlsx_package.workbook
+wb.add_worksheet(name: "Выданные книги") do |sheet|
+  sheet.add_row ["Читатель", "Книга", "Дата выдачи", "Срок возврата", "Фактический возврат"]
+  @report_borrowings.each do |borrowing|
+    sheet.add_row [borrowing.member.name, borrowing.book.title, borrowing.borrowed_on, borrowing.due_on, borrowing.returned_on]
+  end
+end

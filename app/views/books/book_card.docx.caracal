@@ -1,0 +1,6 @@
+docx.h1 "Карточка книги"
+docx.p "Название: #{@book.title}"
+docx.p "Автор: #{@book.author.name}"
+docx.p "ISBN: #{@book.isbn}"
+docx.p "Год издания: #{@book.publication_year}"
+docx.p "Статус доступности: #{@book.available? ? 'Доступна' : 'Выдана'}"

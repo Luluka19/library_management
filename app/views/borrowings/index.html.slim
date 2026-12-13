@@ -1,0 +1,7 @@
+h1 Все выдачи
+.d-flex.gap-2.mb-3
+  = link_to "Новая выдача", new_borrowing_path, class: "btn btn-success"
+  = link_to "Excel: выданные книги", borrowings_report_borrowings_path(format: :xlsx), class: "btn btn-outline-primary"
+  = link_to "Excel: должники", overdue_report_borrowings_path(format: :xlsx), class: "btn btn-outline-danger"
+= render "list", borrowings: @borrowings
+= paginate @borrowings

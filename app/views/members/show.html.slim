@@ -1,0 +1,10 @@
+h1 = @member.name
+p Email: #{@member.email}
+p Телефон: #{@member.phone}
+- if @member.id_scan.attached?
+  = link_to "Скачать скан документа", id_scan_member_path(@member), class: "btn btn-outline-secondary"
+- if librarian?
+  = link_to "Редактировать", edit_member_path(@member), class: "btn btn-warning"
+  = link_to "Читательский билет Word", library_card_member_path(@member, format: :docx), class: "btn btn-outline-primary"
+h2 История выдач
+= render partial: "borrowings/list", locals: { borrowings: @member.borrowings.includes(:book) }

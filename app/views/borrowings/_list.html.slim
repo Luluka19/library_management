@@ -1,0 +1,18 @@
+- if borrowings.any?
+  .table-responsive
+    table.table.table-striped
+      thead
+        tr
+          th Книга
+          th Дата выдачи
+          th Срок возврата
+          th Возврат
+      tbody
+        - borrowings.each do |borrowing|
+          tr
+            td = link_to borrowing.book.title, borrowing.book
+            td = borrowing.borrowed_on
+            td = borrowing.due_on
+            td = borrowing.returned_on || "Не возвращена"
+- else
+  p.text-muted Выдач нет.

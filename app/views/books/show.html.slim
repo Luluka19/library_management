@@ -1,0 +1,16 @@
+h1 = @book.title
+.row.g-4
+  .col-md-4
+    - if @book.cover.attached?
+      = image_tag @book.cover.variant(resize_to_limit: [600, 600]), class: "img-fluid rounded shadow"
+  .col-md-8
+    p
+      | Автор:
+      = link_to @book.author.name, @book.author
+    p ISBN: #{@book.isbn}
+    p Год издания: #{@book.publication_year}
+    p Статус: #{book_availability(@book)}
+    - if librarian?
+      = link_to "Редактировать", edit_book_path(@book), class: "btn btn-warning"
+      = button_to "Удалить", @book, method: :delete, class: "btn btn-danger", form: { class: "d-inline" }, data: { turbo_confirm: "Удалить книгу?" }
+    = link_to "Скачать карточку Word", book_card_book_path(@book, format: :docx), class: "btn btn-outline-secondary"

@@ -1,0 +1,12 @@
+h1 Авторы
+- if librarian?
+  = link_to "Добавить автора", new_author_path, class: "btn btn-success mb-3"
+.row.row-cols-1.row-cols-md-3.g-3
+  - @authors.each do |author|
+    .col
+      .card.h-100
+        .card-body
+          h5.card-title = link_to author.name, author
+          p.card-text = truncate(author.biography, length: 140)
+          p.small Книг: #{author.books.size}
+= paginate @authors

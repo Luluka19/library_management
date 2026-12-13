@@ -1,0 +1,9 @@
+section.p-5.mb-4.bg-white.rounded-3.shadow-sm
+  .container-fluid.py-3
+    h1.display-5.fw-bold Библиотечная система
+    p.lead Управление каталогом, читателями и выдачей книг.
+    p Текущая дата и время: #{l(@current_time, format: :long)}
+    p Количество книг: #{@books_count}
+    blockquote.blockquote.mt-4
+      p.mb-0 = @quote
+    = link_to "Открыть каталог", books_path, class: "btn btn-primary btn-lg mt-3"

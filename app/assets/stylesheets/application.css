@@ -1,0 +1,4 @@
+/* Library Management - project styles */
+body { min-height: 100vh; }
+.card { border: 0; }
+.navbar .btn { white-space: nowrap; }

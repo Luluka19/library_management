@@ -1,0 +1,15 @@
+h1 Каталог книг
+= form_with url: books_path, method: :get, data: { turbo_frame: "books_catalog", turbo_stream: true }, class: "row g-2 mb-3" do |f|
+  .col-md-4 = f.search_field :query, value: params[:query], placeholder: "Название, автор или ISBN", class: "form-control", list: "book_titles"
+  datalist#book_titles
+    - Book.order(:title).limit(100).each do |book|
+      option value=book.title data-isbn=book.isbn
+  .col-md-3 = f.collection_select :author_id, @authors, :id, :name, { include_blank: "Все авторы", selected: params[:author_id] }, class: "form-select"
+  .col-md-2 = f.select :available, [["Любой статус", ""], ["Доступна", "true"], ["Выдана", "false"]], { selected: params[:available] }, class: "form-select"
+  .col-md-2 = f.submit "Найти", class: "btn btn-primary w-100"
+  .col-md-1 = link_to "Сброс", books_path, class: "btn btn-outline-secondary"
+- if librarian?
+  = link_to "Добавить книгу", new_book_path, class: "btn btn-success mb-3"
+= turbo_frame_tag "books_catalog" do
+  = render "catalog", books: @books
+  = paginate @books

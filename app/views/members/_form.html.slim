@@ -1,0 +1,12 @@
+= form_with model: member, class: "card card-body" do |f|
+  - if member.errors.any?
+    .alert.alert-danger = member.errors.full_messages.to_sentence
+  .mb-3 = f.label :name, "Имя"
+  = f.text_field :name, class: "form-control"
+  .mb-3 = f.label :email, "Email"
+  = f.email_field :email, class: "form-control"
+  .mb-3 = f.label :phone, "Телефон"
+  = f.telephone_field :phone, class: "form-control"
+  .mb-3 = f.label :id_scan, "Скан документа (приватный файл)"
+  = f.file_field :id_scan, class: "form-control"
+  = f.submit "Сохранить", class: "btn btn-primary"

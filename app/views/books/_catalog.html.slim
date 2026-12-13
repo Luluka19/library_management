@@ -1,0 +1,5 @@
+- if books.any?
+  .row.row-cols-1.row-cols-md-3.g-3
+    = render partial: "book_card", collection: books, as: :book
+- else
+  .alert.alert-info Книги не найдены.

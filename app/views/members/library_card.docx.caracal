@@ -1,0 +1,10 @@
+docx.h1 "Читательский билет"
+docx.p "ФИО: #{@member.name}"
+docx.p "Email: #{@member.email}"
+docx.p "Телефон: #{@member.phone}"
+docx.h2 "Выданные книги"
+rows = [["Книга", "Дата выдачи", "Срок возврата", "Фактический возврат"]]
+@member.borrowings.includes(:book).each do |borrowing|
+  rows << [borrowing.book.title, borrowing.borrowed_on.to_s, borrowing.due_on.to_s, borrowing.returned_on&.to_s || "Не возвращена"]
+end
+docx.table rows, border_size: 4

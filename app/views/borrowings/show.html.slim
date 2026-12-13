@@ -1,0 +1,10 @@
+h1 Выдача книги
+p
+  | Книга:
+  = link_to @borrowing.book.title, @borrowing.book
+p Читатель: #{@borrowing.member.name}
+p Дата выдачи: #{@borrowing.borrowed_on}
+p Срок возврата: #{@borrowing.due_on}
+p Фактический возврат: #{@borrowing.returned_on || "не возвращена"}
+- if librarian? && @borrowing.returned_on.blank?
+  = button_to "Отметить возврат", return_borrowing_path(@borrowing), method: :patch, class: "btn btn-success"

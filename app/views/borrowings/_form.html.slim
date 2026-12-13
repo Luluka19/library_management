@@ -1,0 +1,29 @@
+= form_with model: borrowing, class: "card card-body" do |f|
+  - if borrowing.errors.any?
+    .alert.alert-danger = borrowing.errors.full_messages.to_sentence
+  .mb-3 = f.label :book_id, "Книга"
+  = f.select :book_id, @books.map { |book| [book.title, book.id, { data: { isbn: book.isbn } }] }, { prompt: "Выберите доступную книгу" }, class: "form-select", id: "borrowing_book_id"
+  .mb-3
+    label.form-label ISBN выбранной книги
+    input#selected_book_isbn.form-control readonly=true
+  - if librarian?
+    .mb-3
+      label.form-label for="member_autocomplete" Читатель (введите имя для автодополнения)
+      input#member_autocomplete.form-control list="member_names" autocomplete="off" placeholder="Начните вводить имя"
+      datalist#member_names
+        - @members.each do |member|
+          option value=member.name data-member-id=member.id
+      = f.hidden_field :member_id, id: "borrowing_member_id"
+    h3.mt-3 Новый читатель (если нет в списке)
+    = f.fields_for :member do |mf|
+      .mb-2 = mf.label :name, "Имя"
+      = mf.text_field :name, class: "form-control"
+      .mb-2 = mf.label :email, "Email"
+      = mf.email_field :email, class: "form-control"
+      .mb-2 = mf.label :phone, "Телефон"
+      = mf.telephone_field :phone, class: "form-control"
+  .mb-3 = f.label :borrowed_on, "Дата выдачи"
+  = f.date_field :borrowed_on, class: "form-control", value: borrowing.borrowed_on || Date.current
+  .mb-3 = f.label :due_on, "Плановая дата возврата (по умолчанию +14 дней)"
+  = f.date_field :due_on, class: "form-control", value: borrowing.due_on
+  = f.submit "Зарегистрировать выдачу", class: "btn btn-primary"

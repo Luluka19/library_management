@@ -1,0 +1,4 @@
+= turbo_stream.replace "books_catalog" do
+  = turbo_frame_tag "books_catalog" do
+    = render "catalog", books: @books
+    = paginate @books

@@ -1,0 +1,20 @@
+= form_with model: author, class: "card card-body" do |f|
+  - if author.errors.any?
+    .alert.alert-danger = author.errors.full_messages.to_sentence
+  .mb-3 = f.label :name, "Имя автора"
+  = f.text_field :name, class: "form-control"
+  .mb-3 = f.label :biography, "Биография"
+  = f.text_area :biography, rows: 4, class: "form-control"
+  h3.mt-3 Книги автора
+  = f.fields_for :books do |book_form|
+    .border.rounded.p-3.mb-2
+      = book_form.label :title, "Название книги"
+      = book_form.text_field :title, class: "form-control"
+      = book_form.label :isbn, "ISBN"
+      = book_form.text_field :isbn, class: "form-control"
+      = book_form.label :publication_year, "Год издания"
+      = book_form.number_field :publication_year, class: "form-control"
+      - if book_form.object.persisted?
+        = book_form.check_box :_destroy
+        = book_form.label :_destroy, "Удалить книгу"
+  = f.submit "Сохранить", class: "btn btn-primary mt-3"

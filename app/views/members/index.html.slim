@@ -1,0 +1,18 @@
+h1 Читатели
+= link_to "Добавить читателя", new_member_path, class: "btn btn-success mb-3"
+.table-responsive
+  table.table.table-striped
+    thead
+      tr
+        th Имя
+        th Email
+        th Телефон
+        th Действия
+    tbody
+      - @members.each do |member|
+        tr
+          td = member.name
+          td = member.email
+          td = member.phone
+          td = link_to "Открыть", member, class: "btn btn-sm btn-outline-primary"
+= paginate @members
